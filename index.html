@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="/apps/icons.css?v=20261128c">
 <script src="/apps/aloof.js?v=20261128a"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="fit.js?v=1"></script><script src="staff.js?v=202611291240"></script>
+<script src="fit.js?v=202611291242"></script><script src="staff.js?v=202611291242"></script>
 <title>English Step · Level 0</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -60,9 +60,9 @@ label{font-size:14px;font-weight:600}
 <nav id="nav">
 <button data-go="home">หน้าหลัก</button><button data-go="sounds">ออกเสียง</button><button data-go="vocab">คำศัพท์</button><button data-go="games">เกม</button><button data-go="tips">เทคนิคจำ</button>
 </nav>
-<script src="mouth.js?v=20261128f"></script>
-<script src="fx.js?v=20261127g"></script>
-<script src="games.js?v=20261128f"></script><script src="dict.js?v=20261128f"></script><script src="games2.js?v=20261128f"></script><script src="grammar.js?v=20261128a"></script><script src="translate.js?v=20261129b"></script>
+<script src="mouth.js?v=202611291242"></script>
+<script src="fx.js?v=202611291242"></script>
+<script src="games.js?v=202611291242"></script><script src="dict.js?v=202611291242"></script><script src="games2.js?v=202611291242"></script><script src="grammar.js?v=202611291242"></script><script src="translate.js?v=202611291242"></script>
 <script>
 (function(){var L='en';try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('langstep_lang')||'en'}catch(e){}
 if(!/^(en|zh|ja|fr)$/.test(L))L='en';try{var X=JSON.parse(localStorage.getItem('aloof_apps_auth')||'null');window.APP_MODE=!!(X&&X.token&&localStorage.getItem('aloof_mode_english')!=='staff');if(window.APP_MODE){var OK=(X.user&&X.user.apps&&X.user.apps.english&&X.user.apps.english.langs)||['en'];window.APP_LANGS=OK;if(OK.indexOf(L)<0){if(new URLSearchParams(location.search).get('lang'))window.LANG_DENIED=L;L=OK[0]||'en'}}}catch(e){}try{var A=window.APP_MODE?null:JSON.parse(localStorage.getItem('pea_hub_auth')||'null');if(L!=='en'&&A&&A.role!=='admin'&&Array.isArray(A.apps)&&A.apps.indexOf('lang_'+L)<0){window.LANG_DENIED=L;L='en'}}catch(e){}window.LANG=L;try{localStorage.setItem('langstep_lang',L)}catch(e){}
