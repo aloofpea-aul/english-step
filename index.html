@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="/apps/icons.css?v=20261128c">
 <script src="/apps/aloof.js?v=20261128a"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="fit.js?v=202611301937"></script><script src="staff.js?v=202611301937"></script>
+<script src="fit.js?v=202612051248"></script><script src="staff.js?v=202612051248"></script>
 <title>English Step · Level 0</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -53,6 +53,7 @@ label{font-size:14px;font-weight:600}
 .cjk{font-size:44px;font-weight:600;line-height:1.25}
 .lg{border:1px solid #C9D3F2;background:#fff;color:var(--ink);border-radius:999px;min-height:36px;padding:0 14px;font-weight:600}.lg.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .back{border:none;background:none;width:44px;color:var(--ink);padding:0}
+.pic{display:block;flex:none;object-fit:contain;-webkit-user-drag:none;user-select:none}.picw{display:flex;justify-content:center;margin:2px 0 6px}.pic.vl{margin:0 auto 2px}.opt .pic{margin:0 auto 4px}.picc{display:flex;flex-direction:column;align-items:center;gap:2px}
 </style>
 </head>
 <body>
@@ -60,13 +61,13 @@ label{font-size:14px;font-weight:600}
 <nav id="nav">
 <button data-go="home">หน้าหลัก</button><button data-go="sounds">ออกเสียง</button><button data-go="vocab">คำศัพท์</button><button data-go="games">เกม</button><button data-go="tips">เทคนิคจำ</button>
 </nav>
-<script src="mouth.js?v=202611301937"></script>
-<script src="fx.js?v=202611301937"></script>
-<script src="games.js?v=202611301937"></script><script src="dict.js?v=202611301937"></script><script src="games2.js?v=202611301937"></script><script src="grammar.js?v=202611301937"></script><script src="translate.js?v=202611301937"></script>
+<script src="img.js?v=202612051248"></script><script src="mouth.js?v=202612051248"></script>
+<script src="fx.js?v=202612051248"></script>
+<script src="games.js?v=202612051248"></script><script src="dict.js?v=202612051248"></script><script src="games2.js?v=202612051248"></script><script src="grammar.js?v=202612051248"></script><script src="translate.js?v=202612051248"></script>
 <script>
 (function(){var L='en';try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('langstep_lang')||'en'}catch(e){}
 if(!/^(en|zh|ja|fr|ko)$/.test(L))L='en';try{var X=JSON.parse(localStorage.getItem('aloof_apps_auth')||'null');window.APP_MODE=!!(X&&X.token&&localStorage.getItem('aloof_mode_english')!=='staff');if(window.APP_MODE){var OK=(X.user&&X.user.apps&&X.user.apps.english&&X.user.apps.english.langs)||['en'];window.APP_LANGS=OK;if(OK.indexOf(L)<0){if(new URLSearchParams(location.search).get('lang'))window.LANG_DENIED=L;L=OK[0]||'en'}}}catch(e){}try{var A=window.APP_MODE?null:JSON.parse(localStorage.getItem('pea_hub_auth')||'null');if(L!=='en'&&A&&A.role!=='admin'&&Array.isArray(A.apps)&&A.apps.indexOf('lang_'+L)<0){window.LANG_DENIED=L;L='en'}}catch(e){}window.LANG=L;try{localStorage.setItem('langstep_lang',L)}catch(e){}
-document.write('<script src="'+(L==='en'?'data.js?v=20261127':L+'/pack.js?v=20261130k')+'"><\/script>')})();
+document.write('<script src="'+(L==='en'?'data.js?v=20261127':L+'/pack.js?v=20261205p')+'"><\/script>')})();
 </script>
 <script>
 /* ===== ชุดภาษา ===== */
@@ -81,13 +82,18 @@ const TH=EN.TH||{},RD=EN.RD||{},VTH=EN.VTH||[],SRD=EN.SRD||[],SNOTE=EN.SNOTE||[]
 document.title=LP.label+' Step';
 /* ===== คลังศัพท์ทุกระดับ ===== */
 const ALL=[],BYW={},RDALL=Object.assign({},RD);
-function addE(e){const w=CJK?e.w:e.w.toLowerCase();if(BYW[w])return;e.w=w;BYW[w]=e;ALL.push(e);if(e.rd&&!RDALL[w])RDALL[w]=e.rd}
+/* รูปประกอบคำ: หาจากคำอังกฤษ (เฉพาะภาษาอังกฤษ) แล้วจากความหมายภาษาไทย */
+function imgH(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
+function imgOf(e){const I=window.ES_IMG;if(!I)return '';let i;if(LANG==='en'){i=I.m[imgH('e:'+String(e.w).toLowerCase().trim().replace(/^(to|a|an|the) /,''))]}
+ if(i==null){const t=String(e.th||'').replace(/\([^)]*\)/g,'').split('/')[0].split(',')[0].split('·')[0].trim();i=I.m[imgH('t:'+t)]}return i==null?'':I.c[i]}
+function pic(e,sz,cls){const c=e&&e.img;return c?`<img class="pic${cls?' '+cls:''}" src="img/e/${c}.svg" width="${sz}" height="${sz}" alt="" loading="lazy" decoding="async">`:''}
+function addE(e){const w=CJK?e.w:e.w.toLowerCase();if(BYW[w])return;e.w=w;e.img=imgOf(e);BYW[w]=e;ALL.push(e);if(e.rd&&!RDALL[w])RDALL[w]=e.rd}
 if(!CJK)(EN.VOCAB||[]).forEach((v,k)=>addE({lv:0,cat:v[0],w:v[1],th:v[2],rd:RD[v[1]]||'',ex:v[3],exth:VTH[k]||'',srd:SRD[k]||'',note:SNOTE[k]||''}));
 window.ES_ADD=(lv,cat,txt)=>txt.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{const f=line.split('|').map(x=>x.trim());
  if(!CJK){if(f.length>=5)addE({lv,cat,w:f[0],th:f[1],rd:f[2],ex:f[3],exth:f[4],srd:'',note:f[5]||''});return}
  if(f.length<6)return;const FR=LP.code==='fr'||LP.code==='ko';addE({lv,cat,w:f[0],py:FR?undefined:f[1],kana:LP.kana?f[1]:undefined,th:f[2],ex:f[3],expy:FR?undefined:f[4],exth:f[5],note:f[6]||'',rd:LP.read(f[1],f[0]),srd:LP.readSentence(f[4],f[3])})});
 const LV_FILES=[0,1,2,3,4],lvLoaded={};let allLoaded=null;
-function loadLevel(lv){const X=window.ES_SALE||window.ES_ENC;if(X)return lvLoaded[lv]||(lvLoaded[lv]=X.load(LP.lvFile(lv)).catch(()=>{lvLoaded[lv]=null}));return lvLoaded[lv]||(lvLoaded[lv]=new Promise(res=>{const s=document.createElement('script');s.src=LP.lvFile(lv)+'?v=20261130k';s.onload=res;s.onerror=()=>{lvLoaded[lv]=null;res()};document.head.append(s)}))}
+function loadLevel(lv){const X=window.ES_SALE||window.ES_ENC;if(X)return lvLoaded[lv]||(lvLoaded[lv]=X.load(LP.lvFile(lv)).catch(()=>{lvLoaded[lv]=null}));return lvLoaded[lv]||(lvLoaded[lv]=new Promise(res=>{const s=document.createElement('script');s.src=LP.lvFile(lv)+'?v=20261205p';s.onload=res;s.onerror=()=>{lvLoaded[lv]=null;res()};document.head.append(s)}))}
 function loadAll(){return allLoaded||(allLoaded=LV_FILES.reduce((p,lv)=>p.then(()=>loadLevel(lv)),Promise.resolve()))}
 const inLv=lv=>ALL.filter(e=>e.lv===lv);
 const autoRead=ex=>String(ex||'').replace(/[A-Za-z][A-Za-z']*/g,m=>{const k=m.toLowerCase();const r=RDALL[k]||RDALL[k.replace(/'s$|s$|es$|ed$|ing$/,'')];return r?r:m});
@@ -306,7 +312,7 @@ function vocab(){if(!allReady){app.innerHTML='<h1>คลังศัพท์</h
  app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{Pr.lv=+b.dataset.lv;save(D);vocab()});
  $('#pd').onchange=e=>{Pr.perDay=+e.target.value;save(D)};
  app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{const ci=+b.dataset.cat,box=$('#cw'+ci);if(!box.hidden){box.hidden=true;return}
-  if(!box.innerHTML)box.innerHTML=ws.filter(e=>e.cat===cats[ci]).map(e=>{const bx=(C[e.w]||{}).box;const col=bx>=2?'#D2F0EA':bx!==undefined?'#FCE3CC':'#EEF0F5';return `<button class="soft w2" style="background:${col};border:none;color:#16213E" data-say="${esc(e.w)}"><span style="font-weight:600${CJK?';font-size:20px':''}">${esc(e.w)}</span>${pyw(e.w)}${D.showRD&&e.rd?`<span class="rd">${rdHTML(e.rd)}</span>`:''}${D.showTH?`<span class="tr">${esc(e.th)}</span>`:''}</button>`}).join('');
+  if(!box.innerHTML)box.innerHTML=ws.filter(e=>e.cat===cats[ci]).map(e=>{const bx=(C[e.w]||{}).box;const col=bx>=2?'#D2F0EA':bx!==undefined?'#FCE3CC':'#EEF0F5';return `<button class="soft w2" style="background:${col};border:none;color:#16213E" data-say="${esc(e.w)}">${pic(e,30,'vl')}<span style="font-weight:600${CJK?';font-size:20px':''}">${esc(e.w)}</span>${pyw(e.w)}${D.showRD&&e.rd?`<span class="rd">${rdHTML(e.rd)}</span>`:''}${D.showTH?`<span class="tr">${esc(e.th)}</span>`:''}</button>`}).join('');
   box.hidden=false;box.querySelectorAll('[data-say]').forEach(x=>x.onclick=()=>say(x.dataset.say))});
  $('#st').onclick=()=>go('review')}
 
@@ -320,14 +326,14 @@ function review(){const Pr=P(),C=Pr.cards,t=today();if(Pr.newDay!==t){Pr.newDay=
  function show(){if(!queue.length){touch();app.innerHTML=`<div class="hero" style="align-items:center;text-align:center;background:#1D9E75">${FX.mascot(96,'cheer')}<div style="font-size:22px;font-weight:700" class="fx-pop">ทบทวนครบ ${total} คำ!</div><div style="font-size:34px;font-weight:700;line-height:1" class="fx-pop">+${gained} XP</div><div style="opacity:.9">ภารกิจวันนี้ ${FX.questsDone()}/3</div></div><div class="g2"><button class="btn org" id="gm">ไปเล่นเกม</button><button class="soft" id="h">กลับหน้าหลัก</button></div>`;FX.confetti(app.querySelector('.hero'));FX.sfx.win();$('#h').onclick=()=>go('home');$('#gm').onclick=()=>go('games');return}
   const v=queue[0],isNew=!C[v.w];let flipped=false,rec=null;
   app.innerHTML=`<div class="row" style="align-items:center"><button class="back" id="bk" aria-label="กลับ">${BACK}</button><div style="flex:1"><div class="mut">${done}/${total} ${isNew?'· คำใหม่':'· ทบทวน'} · Level ${v.lv} · ${esc(v.cat)}</div><div class="bar"><i style="width:${done/total*100}%"></i></div></div></div>
-  <button class="card" id="fc" style="min-height:230px;text-align:left;font:inherit;color:inherit;cursor:pointer">${bigW(v.w)}<div id="bk2" class="mut">แตะเพื่อดู${CJK?'คำอ่านและ':''}ความหมาย</div></button>
+  <button class="card" id="fc" style="min-height:230px;text-align:left;font:inherit;color:inherit;cursor:pointer">${isNew&&v.img?`<div class="picw">${pic(v,104,'fx-pop')}</div>`:''}${bigW(v.w)}<div id="bk2" class="mut">แตะเพื่อดู${CJK?'คำอ่านและ':''}ความหมาย</div></button>
   <div class="row"><button class="soft" id="hear">ฟังเสียง</button><button class="soft" id="slow">ฟังช้า</button><button class="soft" id="spk">ลองพูด</button></div><div id="sres"></div>
   <div class="g3" id="rate" style="visibility:hidden"><button style="border:none;background:#F7D6D6;color:#7A1F1F;font-weight:700" data-r="0">ลืม<br><small>ทวนอีกรอบ</small></button><button style="border:none;background:#FCE3CC;color:#5E2C05;font-weight:700" data-r="1">พอจำได้</button><button style="border:none;background:#D2F0EA;color:#0B5E54;font-weight:700" data-r="2">จำได้ดี</button></div>`;
   say(v.w);$('#bk').onclick=()=>go('vocab');$('#hear').onclick=()=>say(v.w);$('#slow').onclick=()=>say(v.w,0.55);
   $('#fc').onclick=()=>{if(flipped)return;flipped=true;const si=soundOf(v.w),sr=CJK?v.srd:(v.srd||autoRead(v.ex));
    const ruby=CJK?`<div class="py" style="font-size:18px">${esc(LANG==='zh'?v.py:(v.kana&&v.kana!==v.w?v.kana:''))}</div>`:'';
    const exr=CJK&&v.expy?`<div class="py" style="font-weight:400">${esc(v.expy)}</div>`:'';
-   $('#bk2').outerHTML=`${ruby}${D.showRD&&v.rd?`<div class="rd" style="font-size:16px">${rdHTML(v.rd)}</div>`:''}<div style="font-size:22px;font-weight:700">${esc(v.th)}</div><div style="font-weight:600${CJK?';font-size:19px':''}">${esc(v.ex)}</div>${exr}${D.showRD&&sr?`<div class="rd" style="font-size:15px">${rdHTML(sr)}</div>`:''}<div class="trs">${esc(v.exth)}</div>${D.showRD&&v.note?`<div class="tip2">${CJK?'หมายเหตุ':'ภาษาพูด'}: ${esc(v.note)}</div>`:''}${si>=0?`<span class="soft" id="toSnd" role="button" tabindex="0" style="display:inline-flex;align-items:center;align-self:flex-start;margin-top:4px">${CJK?'ฝึกบทเสียงนี้':'ดูภาพปากเสียงนี้'}</span>`:''}`;
+   $('#bk2').outerHTML=`${!isNew&&v.img?`<div class="picw">${pic(v,96,'fx-pop')}</div>`:''}${ruby}${D.showRD&&v.rd?`<div class="rd" style="font-size:16px">${rdHTML(v.rd)}</div>`:''}<div style="font-size:22px;font-weight:700">${esc(v.th)}</div><div style="font-weight:600${CJK?';font-size:19px':''}">${esc(v.ex)}</div>${exr}${D.showRD&&sr?`<div class="rd" style="font-size:15px">${rdHTML(sr)}</div>`:''}<div class="trs">${esc(v.exth)}</div>${D.showRD&&v.note?`<div class="tip2">${CJK?'หมายเหตุ':'ภาษาพูด'}: ${esc(v.note)}</div>`:''}${si>=0?`<span class="soft" id="toSnd" role="button" tabindex="0" style="display:inline-flex;align-items:center;align-self:flex-start;margin-top:4px">${CJK?'ฝึกบทเสียงนี้':'ดูภาพปากเสียงนี้'}</span>`:''}`;
    const ts=$('#toSnd');if(ts)ts.onclick=e=>{e.stopPropagation();go('sound',si)};$('#rate').style.visibility='visible';say(v.ex,0.85)};
   $('#spk').onclick=()=>{if(rec)return;$('#sres').innerHTML='<div class="mut">กำลังฟัง… พูดได้เลย</div>';rec=listen(a=>{rec=null;const r=judge(a,v.w);$('#sres').innerHTML=`<div class="${r.ok?'okn':'note'}">${r.ok?'พูดถูก':'ระบบได้ยินว่า “'+esc(r.heard||'-')+'” ลองใหม่'}</div>`},e=>{rec=null;$('#sres').innerHTML=`<div class="note">${esc(e)}</div>`})};
   app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=+b.dataset.r,c=C[v.w]||{box:0};if(isNew)Pr.newToday++;FX.quest('rev',1);FX.addXP(r===2?3:2,true);gained+=r===2?3:2;
@@ -336,7 +342,7 @@ function review(){const Pr=P(),C=Pr.cards,t=today();if(Pr.newDay!==t){Pr.newDay=
  show()}
 
 function tips(){app.innerHTML=`<h1>เทคนิคจำศัพท์${CJK?' · '+esc(LP.thName):''}</h1><div class="mut">อ่านวันละ 1 เรื่อง แล้วลองใช้กับคำศัพท์วันนั้น</div>`+
- TIPS.map((t,i)=>`<div class="card"><h2>${i+1}. ${esc(t[0])}</h2><div>${esc(t[1])}</div></div>`).join('')}
+ TIPS.map((t,i)=>`<div class="card"><h2>${i+1}. ${esc(t[0])}</h2><div>${esc(t[1])}</div></div>`).join('')+'<div class="mut" style="font-size:12px;text-align:center;margin-top:8px">ภาพประกอบคำศัพท์จาก Twemoji © Twitter/X และผู้ร่วมพัฒนา ใช้ตามสัญญาอนุญาต CC BY 4.0</div>'}
 
 function hubCreds(){try{return{name:localStorage.getItem('pea_aoluek_username')||'',pass:localStorage.getItem('pea_aoluek_password')||''}}catch(e){return{name:'',pass:''}}}
 function authBox(msg,err){$('#nav').style.display='none';window.scrollTo(0,0);
