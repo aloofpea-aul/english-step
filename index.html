@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="/apps/icons.css?v=20261128c">
 <script src="/apps/aloof.js?v=20261128a"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="fit.js?v=202612071204"></script><script src="staff.js?v=202612071204"></script>
+<script src="fit.js?v=202612071211"></script><script src="staff.js?v=202612071211"></script>
 <title>English Step · Level 0</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -55,6 +55,7 @@ label{font-size:14px;font-weight:600}
 .back{border:none;background:none;width:44px;color:var(--ink);padding:0}
 .pic{display:block;flex:none;object-fit:contain;-webkit-user-drag:none;user-select:none}.picw{display:flex;justify-content:center;margin:2px 0 6px}.pic.vl{margin:0 auto 2px}.opt .pic{margin:0 auto 4px}.picc{display:flex;flex-direction:column;align-items:center;gap:2px}
 .dcats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.dchip{border:1px solid #D3D1C7;background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;color:#444441;min-height:36px}.dchip.on{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489}.dsc{display:flex;flex-direction:column;gap:2px}.dwho{font-size:12px;color:#888780;margin:8px 4px 0}.dwho.r{text-align:right}.dmsg{all:unset;box-sizing:border-box;cursor:pointer;max-width:86%;background:#fff;border:1px solid #E3E7F1;border-radius:14px 14px 14px 2px;padding:10px 12px}.dmsg.r{align-self:flex-end;background:#EEEDFE;border-color:#CECBF6;border-radius:14px 14px 2px 14px}.dmsg.on{outline:3px solid #EF9F27}
+.gvb{display:flex;gap:8px;margin-top:10px}.gvb button{flex:1;min-height:44px;font:inherit;font-size:14px}.giveup{border:1px solid #F09595;background:#FCEBEB;color:#A32D2D;border-radius:12px}
 </style>
 </head>
 <body>
@@ -62,13 +63,13 @@ label{font-size:14px;font-weight:600}
 <nav id="nav">
 <button data-go="home">หน้าหลัก</button><button data-go="sounds">ออกเสียง</button><button data-go="vocab">คำศัพท์</button><button data-go="games">เกม</button><button data-go="tips">เทคนิคจำ</button>
 </nav>
-<script src="img.js?v=202612071204"></script><script src="mouth.js?v=202612071204"></script>
-<script src="fx.js?v=202612071204"></script>
-<script src="games.js?v=202612071204"></script><script src="dict.js?v=202612071204"></script><script src="games2.js?v=202612071204"></script><script src="grammar.js?v=202612071204"></script><script src="translate.js?v=202612071204"></script>
+<script src="img.js?v=202612071211"></script><script src="mouth.js?v=202612071211"></script>
+<script src="fx.js?v=202612071211"></script>
+<script src="games.js?v=202612071211"></script><script src="dict.js?v=202612071211"></script><script src="games2.js?v=202612071211"></script><script src="grammar.js?v=202612071211"></script><script src="translate.js?v=202612071211"></script>
 <script>
 (function(){var L='en';try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('langstep_lang')||'en'}catch(e){}
 if(!/^(en|zh|ja|fr|ko)$/.test(L))L='en';try{var X=JSON.parse(localStorage.getItem('aloof_apps_auth')||'null');window.APP_MODE=!!(X&&X.token&&localStorage.getItem('aloof_mode_english')!=='staff');if(window.APP_MODE){var OK=(X.user&&X.user.apps&&X.user.apps.english&&X.user.apps.english.langs)||['en'];window.APP_LANGS=OK;if(OK.indexOf(L)<0){if(new URLSearchParams(location.search).get('lang'))window.LANG_DENIED=L;L=OK[0]||'en'}}}catch(e){}try{var A=window.APP_MODE?null:JSON.parse(localStorage.getItem('pea_hub_auth')||'null');if(L!=='en'&&A&&A.role!=='admin'&&Array.isArray(A.apps)&&A.apps.indexOf('lang_'+L)<0){window.LANG_DENIED=L;L='en'}}catch(e){}window.LANG=L;try{localStorage.setItem('langstep_lang',L)}catch(e){}
-document.write('<script src="'+(L==='en'?'data.js?v=20261127':L+'/pack.js?v=20261207s')+'"><\/script>')})();
+document.write('<script src="'+(L==='en'?'data.js?v=20261127':L+'/pack.js?v=20261207g')+'"><\/script>')})();
 </script>
 <script>
 /* ===== ชุดภาษา ===== */
@@ -84,6 +85,11 @@ document.title=LP.label+' Step';
 /* ===== คลังศัพท์ทุกระดับ ===== */
 const ALL=[],BYW={},RDALL=Object.assign({},RD);
 /* รูปประกอบคำ: หาจากคำอังกฤษ (เฉพาะภาษาอังกฤษ) แล้วจากความหมายภาษาไทย */
+/* ปุ่มข้าม / ยอม ใช้ร่วมทุกเกม */
+function gvBar(skip){return `<div class="gvb">${skip?'<button class="soft" id="gskip"><i class="ti ti-player-skip-forward" aria-hidden="true"></i> ข้าม (ไว้ท้ายสุด)</button>':''}<button class="giveup" id="ggive"><i class="ti ti-flag" aria-hidden="true"></i> ยอม ดูเฉลย</button></div>`}
+function endBar(){return `<div class="gvb"><button class="giveup" id="gend"><i class="ti ti-flag" aria-hidden="true"></i> ยอมแพ้ จบเกม ดูผล</button></div>`}
+function reReview(e){try{const w=e&&e.w;if(!w||!BYW[w])return;const C=P().cards;C[w]=Object.assign({},C[w]||{},{box:0,due:Date.now()});save(D)}catch(x){}}
+const GV_NOTE='ได้ 0 แต้ม · คำนี้จะกลับมาให้ทบทวนในบัตรคำ';
 function imgH(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
 function imgOf(e){const I=window.ES_IMG;if(!I)return '';let i;if(LANG==='en'){i=I.m[imgH('e:'+String(e.w).toLowerCase().trim().replace(/^(to|a|an|the) /,''))]}
  if(i==null){const t=String(e.th||'').replace(/\([^)]*\)/g,'').split('/')[0].split(',')[0].split('·')[0].trim();i=I.m[imgH('t:'+t)]}return i==null?'':I.c[i]}
@@ -94,7 +100,7 @@ window.ES_ADD=(lv,cat,txt)=>txt.split('\n').map(x=>x.trim()).filter(Boolean).for
  if(!CJK){if(f.length>=5)addE({lv,cat,w:f[0],th:f[1],rd:f[2],ex:f[3],exth:f[4],srd:'',note:f[5]||''});return}
  if(f.length<6)return;const FR=LP.code==='fr'||LP.code==='ko';addE({lv,cat,w:f[0],py:FR?undefined:f[1],kana:LP.kana?f[1]:undefined,th:f[2],ex:f[3],expy:FR?undefined:f[4],exth:f[5],note:f[6]||'',rd:LP.read(f[1],f[0]),srd:LP.readSentence(f[4],f[3])})});
 const LV_FILES=[0,1,2,3,4],lvLoaded={};let allLoaded=null;
-function loadLevel(lv){const X=window.ES_SALE||window.ES_ENC;if(X)return lvLoaded[lv]||(lvLoaded[lv]=X.load(LP.lvFile(lv)).catch(()=>{lvLoaded[lv]=null}));return lvLoaded[lv]||(lvLoaded[lv]=new Promise(res=>{const s=document.createElement('script');s.src=LP.lvFile(lv)+'?v=20261207s';s.onload=res;s.onerror=()=>{lvLoaded[lv]=null;res()};document.head.append(s)}))}
+function loadLevel(lv){const X=window.ES_SALE||window.ES_ENC;if(X)return lvLoaded[lv]||(lvLoaded[lv]=X.load(LP.lvFile(lv)).catch(()=>{lvLoaded[lv]=null}));return lvLoaded[lv]||(lvLoaded[lv]=new Promise(res=>{const s=document.createElement('script');s.src=LP.lvFile(lv)+'?v=20261207g';s.onload=res;s.onerror=()=>{lvLoaded[lv]=null;res()};document.head.append(s)}))}
 function loadAll(){return allLoaded||(allLoaded=LV_FILES.reduce((p,lv)=>p.then(()=>loadLevel(lv)),Promise.resolve()))}
 const inLv=lv=>ALL.filter(e=>e.lv===lv);
 const autoRead=ex=>String(ex||'').replace(/[A-Za-z][A-Za-z']*/g,m=>{const k=m.toLowerCase();const r=RDALL[k]||RDALL[k.replace(/'s$|s$|es$|ed$|ing$/,'')];return r?r:m});
