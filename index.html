@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="/apps/icons.css?v=20261128c">
 <script src="/apps/aloof.js?v=20261128a"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="fit.js?v=202612071211"></script><script src="staff.js?v=202612071211"></script>
+<script src="fit.js?v=202612071222"></script><script src="staff.js?v=202612071222"></script>
 <title>English Step · Level 0</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -63,13 +63,13 @@ label{font-size:14px;font-weight:600}
 <nav id="nav">
 <button data-go="home">หน้าหลัก</button><button data-go="sounds">ออกเสียง</button><button data-go="vocab">คำศัพท์</button><button data-go="games">เกม</button><button data-go="tips">เทคนิคจำ</button>
 </nav>
-<script src="img.js?v=202612071211"></script><script src="mouth.js?v=202612071211"></script>
-<script src="fx.js?v=202612071211"></script>
-<script src="games.js?v=202612071211"></script><script src="dict.js?v=202612071211"></script><script src="games2.js?v=202612071211"></script><script src="grammar.js?v=202612071211"></script><script src="translate.js?v=202612071211"></script>
+<script src="img.js?v=202612071222"></script><script src="mouth.js?v=202612071222"></script>
+<script src="fx.js?v=202612071222"></script>
+<script src="games.js?v=202612071222"></script><script src="dict.js?v=202612071222"></script><script src="games2.js?v=202612071222"></script><script src="grammar.js?v=202612071222"></script><script src="translate.js?v=202612071222"></script>
 <script>
 (function(){var L='en';try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('langstep_lang')||'en'}catch(e){}
 if(!/^(en|zh|ja|fr|ko)$/.test(L))L='en';try{var X=JSON.parse(localStorage.getItem('aloof_apps_auth')||'null');window.APP_MODE=!!(X&&X.token&&localStorage.getItem('aloof_mode_english')!=='staff');if(window.APP_MODE){var OK=(X.user&&X.user.apps&&X.user.apps.english&&X.user.apps.english.langs)||['en'];window.APP_LANGS=OK;if(OK.indexOf(L)<0){if(new URLSearchParams(location.search).get('lang'))window.LANG_DENIED=L;L=OK[0]||'en'}}}catch(e){}try{var A=window.APP_MODE?null:JSON.parse(localStorage.getItem('pea_hub_auth')||'null');if(L!=='en'&&A&&A.role!=='admin'&&Array.isArray(A.apps)&&A.apps.indexOf('lang_'+L)<0){window.LANG_DENIED=L;L='en'}}catch(e){}window.LANG=L;try{localStorage.setItem('langstep_lang',L)}catch(e){}
-document.write('<script src="'+(L==='en'?'data.js?v=20261127':L+'/pack.js?v=20261207g')+'"><\/script>')})();
+document.write('<script src="'+(L==='en'?'data.js?v=20261127':L+'/pack.js?v=20261207h')+'"><\/script>')})();
 </script>
 <script>
 /* ===== ชุดภาษา ===== */
@@ -100,7 +100,7 @@ window.ES_ADD=(lv,cat,txt)=>txt.split('\n').map(x=>x.trim()).filter(Boolean).for
  if(!CJK){if(f.length>=5)addE({lv,cat,w:f[0],th:f[1],rd:f[2],ex:f[3],exth:f[4],srd:'',note:f[5]||''});return}
  if(f.length<6)return;const FR=LP.code==='fr'||LP.code==='ko';addE({lv,cat,w:f[0],py:FR?undefined:f[1],kana:LP.kana?f[1]:undefined,th:f[2],ex:f[3],expy:FR?undefined:f[4],exth:f[5],note:f[6]||'',rd:LP.read(f[1],f[0]),srd:LP.readSentence(f[4],f[3])})});
 const LV_FILES=[0,1,2,3,4],lvLoaded={};let allLoaded=null;
-function loadLevel(lv){const X=window.ES_SALE||window.ES_ENC;if(X)return lvLoaded[lv]||(lvLoaded[lv]=X.load(LP.lvFile(lv)).catch(()=>{lvLoaded[lv]=null}));return lvLoaded[lv]||(lvLoaded[lv]=new Promise(res=>{const s=document.createElement('script');s.src=LP.lvFile(lv)+'?v=20261207g';s.onload=res;s.onerror=()=>{lvLoaded[lv]=null;res()};document.head.append(s)}))}
+function loadLevel(lv){const X=window.ES_SALE||window.ES_ENC;if(X)return lvLoaded[lv]||(lvLoaded[lv]=X.load(LP.lvFile(lv)).catch(()=>{lvLoaded[lv]=null}));return lvLoaded[lv]||(lvLoaded[lv]=new Promise(res=>{const s=document.createElement('script');s.src=LP.lvFile(lv)+'?v=20261207h';s.onload=res;s.onerror=()=>{lvLoaded[lv]=null;res()};document.head.append(s)}))}
 function loadAll(){return allLoaded||(allLoaded=LV_FILES.reduce((p,lv)=>p.then(()=>loadLevel(lv)),Promise.resolve()))}
 const inLv=lv=>ALL.filter(e=>e.lv===lv);
 const autoRead=ex=>String(ex||'').replace(/[A-Za-z][A-Za-z']*/g,m=>{const k=m.toLowerCase();const r=RDALL[k]||RDALL[k.replace(/'s$|s$|es$|ed$|ing$/,'')];return r?r:m});
